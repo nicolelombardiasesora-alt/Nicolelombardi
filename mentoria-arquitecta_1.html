@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentoría Arquitecta — Construye, Ordena y Monetiza tu Marca Personal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f7f5f2;
+    --dark: #405171;
+    --dark-deep: #2c3a52;
+    --gold: #d8a6a6;
+    --gold-light: #e8c4c4;
+    --warm-brown: #2c3a52;
+    --accent: #d8a6a6;
+    --muted: #8a9bb5;
+    --lavanda: #a8b8cc;
+    --pink: #d8a6a6;
+    --line: rgba(168, 184, 204, 0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .serif { font-family: 'Playfair Display', serif; }
+  .gold { color: var(--pink); }
+  .accent-text { color: var(--lavanda); }
+  .muted { color: var(--muted); }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(247, 245, 242, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .nav-cta {
+    background: var(--dark);
+    color: var(--cream);
+    border: none;
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: var(--lavanda); color: var(--dark); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    padding: 80px 48px 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lavanda);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--lavanda);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 36px;
+    line-height: 1.6;
+    max-width: 420px;
+  }
+
+  .hero-promise {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    position: relative;
+    max-width: 440px;
+  }
+  .hero-promise::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--pink);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+  .hero-promise strong { color: var(--lavanda); font-weight: 600; }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 18px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(216,166,166,0.4); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--dark);
+    border: 1.5px solid var(--dark);
+    padding: 17px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.25s, color 0.25s;
+  }
+  .btn-ghost:hover { background: var(--dark); color: var(--cream); }
+
+  /* ─── HERO RIGHT ─── */
+  .hero-right {
+    background: var(--warm-brown);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(168,184,204,0.25) 0%, transparent 65%);
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 60px 48px;
+  }
+  .hero-visual-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(6rem, 12vw, 10rem);
+    font-weight: 900;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+
+  .phases-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: relative;
+    z-index: 2;
+  }
+  .phase-card {
+    background: rgba(247,245,242,0.08);
+    border: 1px solid rgba(168, 184, 204, 0.25);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: background 0.3s;
+  }
+  .phase-card:hover { background: rgba(247,245,242,0.14); }
+  .phase-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--pink);
+    opacity: 0.7;
+    min-width: 48px;
+  }
+  .phase-info { text-align: left; }
+  .phase-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lavanda);
+    margin-bottom: 4px;
+  }
+  .phase-desc {
+    color: var(--cream);
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+  .phase-weeks {
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: rgba(245,240,232,0.45);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { position: relative; z-index: 1; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+  .section-pad { padding: 100px 0; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lavanda);
+    margin-bottom: 20px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--lavanda); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  /* ─── PARA QUIÉN ─── */
+  .for-who { background: var(--dark); color: var(--cream); }
+  .for-who .section-title { color: var(--cream); }
+  .for-who .section-label { color: var(--lavanda); }
+  .fases .section-label { color: var(--lavanda); }
+
+  .profiles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 56px;
+  }
+  .profile-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(168, 184, 204, 0.2);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .profile-card:hover { background: rgba(255,255,255,0.09); }
+  .profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--pink);
+  }
+  .profile-tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--lavanda);
+    margin-bottom: 20px;
+  }
+  .profile-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--cream);
+  }
+  .profile-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .profile-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.75);
+    line-height: 1.5;
+  }
+  .profile-list li::before {
+    content: '→';
+    color: var(--lavanda);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .pain-strip {
+    margin-top: 64px;
+    border-top: 1px solid rgba(168, 184, 204, 0.25);
+    padding-top: 48px;
+  }
+  .pain-intro {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .pain-item {
+    padding: 24px;
+    border: 1px solid rgba(168, 184, 204, 0.15);
+    font-size: 0.88rem;
+    color: rgba(247, 245, 242, 0.7);
+    line-height: 1.6;
+    position: relative;
+  }
+  .pain-item::before {
+    content: '✗';
+    display: block;
+    color: var(--pink);
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  /* ─── RESULTADO ─── */
+  .resultado { background: var(--cream); }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 56px;
+  }
+  .result-item {
+    background: white;
+    padding: 36px 28px;
+    border-top: 3px solid var(--lavanda);    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .result-item:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .result-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .result-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── FASES ─── */
+  .fases { background: var(--warm-brown); color: var(--cream); overflow: hidden; }
+  .fases .section-title { color: var(--cream); }
+  .fases .section-label { color: var(--gold); }
+
+  .fases-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 64px;
+    margin-top: 64px;
+  }
+
+  .fases-nav { display: flex; flex-direction: column; gap: 4px; }
+  .fase-tab {
+    padding: 20px 24px;
+    border: 1px solid rgba(168, 184, 204, 0.2);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .fase-tab:hover, .fase-tab.active {
+    background: rgba(168, 184, 204, 0.15);
+    border-color: var(--lavanda);
+  }
+  .fase-tab-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--pink);
+    opacity: 0.5;
+    transition: opacity 0.25s;
+    min-width: 36px;
+  }
+  .fase-tab.active .fase-tab-num { opacity: 1; }
+  .fase-tab-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.3;
+    transition: color 0.25s;
+  }
+  .fase-tab.active .fase-tab-title { color: var(--cream); }
+  .fase-weeks-badge {
+    margin-left: auto;
+    font-size: 0.65rem;
+    color: var(--lavanda);
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  .fase-content { display: none; animation: fadeIn 0.3s ease; }
+  .fase-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+
+  .fase-header { margin-bottom: 36px; }
+  .fase-big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(168,184,204,0.12);
+    line-height: 1;
+    margin-bottom: -20px;
+  }
+  .fase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .fase-subtitle { color: var(--pink); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .fase-weeks-info { color: rgba(245,240,232,0.45); font-size: 0.8rem; margin-top: 4px; }
+
+  .fase-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .fase-item {
+    background: rgba(247,245,242,0.07);
+    border: 1px solid rgba(168, 184, 204, 0.18);
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    color: rgba(247, 245, 242, 0.85);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .fase-item::before { content: '✦'; color: var(--lavanda); font-size: 0.7rem; flex-shrink: 0; }
+
+  .fase-outcome {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(168, 184, 204, 0.15);
+    border: 1px solid rgba(168, 184, 204, 0.35);
+    padding: 14px 24px;
+    color: var(--lavanda);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .fase-outcome::before { content: '✔'; }
+
+  /* ─── PLANES ─── */
+  .planes { background: var(--cream); }
+
+  .planes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-top: 64px;
+  }
+
+  .plan-card {
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .plan-card.plan-base {
+    background: white;
+    border: 1.5px solid rgba(0,0,0,0.08);
+  }
+  .plan-card.plan-premium {
+    background: var(--dark);
+    color: var(--cream);
+  }
+  .plan-card.plan-premium::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--lavanda), var(--pink));
+  }
+
+  .plan-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin-bottom: 24px;
+  }
+  .plan-base .plan-badge { background: rgba(168,184,204,0.12); color: var(--lavanda); }
+  .plan-premium .plan-badge { background: rgba(216,166,166,0.2); color: var(--pink); }
+
+  .plan-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .plan-premium .plan-name { color: var(--cream); }
+
+  .plan-tagline {
+    font-size: 0.85rem;
+    margin-bottom: 36px;
+    line-height: 1.5;
+  }
+  .plan-base .plan-tagline { color: var(--muted); }
+  .plan-premium .plan-tagline { color: rgba(247,245,242,0.6); }
+
+  .plan-price {
+    margin-bottom: 8px;
+  }
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--dark);
+  }
+  .price-period {
+    font-size: 0.8rem;
+    margin-left: 4px;
+  }
+  .plan-premium .price-amount { color: var(--lavanda); }
+  .plan-premium .price-period { color: rgba(247,245,242,0.5); }
+  .plan-base .price-period { color: var(--muted); }
+  .price-note {
+    font-size: 0.78rem;
+    margin-bottom: 36px;
+  }
+  .plan-base .price-note { color: var(--muted); }
+  .plan-premium .price-note { color: rgba(216,166,166,0.7); }
+
+  .plan-includes-title {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .plan-base .plan-includes-title { color: var(--muted); }
+  .plan-premium .plan-includes-title { color: var(--pink); }
+
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
+  .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .plan-base .plan-features li { color: var(--dark); }
+  .plan-premium .plan-features li { color: rgba(247,245,242,0.85); }
+  .check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+  }
+  .plan-base .check { background: rgba(168, 184, 204, 0.15); color: var(--lavanda); }
+  .plan-premium .check { background: rgba(216, 166, 166, 0.2); color: var(--pink); }
+
+  .plan-cta {
+    display: block;
+    text-align: center;
+    padding: 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+  .plan-base .plan-cta {
+    background: var(--dark);
+    color: var(--cream);
+  }
+  .plan-base .plan-cta:hover { background: var(--lavanda); color: var(--dark); }
+  .plan-premium .plan-cta {
+    background: var(--pink);
+    color: white;
+  }
+  .plan-premium .plan-cta:hover { background: var(--gold-light); color: var(--dark); }
+
+  .plan-extras {
+    border-top: 1px solid rgba(168, 184, 204, 0.18);
+    margin-top: 28px;
+    padding-top: 20px;
+    font-size: 0.78rem;
+  }
+  .plan-base .plan-extras { color: var(--muted); }
+  .plan-premium .plan-extras { color: rgba(247,245,242,0.4); }
+
+  /* ─── DIFERENCIADOR ─── */
+  .diferenciador {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--warm-brown) 100%);
+    color: var(--cream);
+    padding: 120px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .diferenciador::before {
+    content: 'ARQUITECTA';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 15vw, 14rem);
+    font-weight: 900;
+    color: rgba(168,184,204,0.07);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+  }
+  .dif-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lavanda);
+    margin-bottom: 32px;
+    display: block;
+  }
+  .dif-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.3;
+    max-width: 700px;
+    margin: 0 auto 16px;
+  }
+  .dif-big em { font-style: italic; color: var(--pink); }
+  .dif-sub {
+    font-size: 1rem;
+    color: rgba(247,245,242,0.55);
+    max-width: 500px;
+    margin: 0 auto 52px;
+    line-height: 1.6;
+  }
+  .dif-cta {
+    display: inline-block;
+    background: var(--pink);
+    color: white;
+    padding: 20px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .dif-cta:hover { background: var(--lavanda); color: var(--dark); transform: translateY(-2px); }
+
+  /* ─── CÓMO FUNCIONA ─── */
+  .como-funciona { background: var(--cream); }
+
+  .como-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  .como-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .como-item {
+    background: white;
+    border: 1px solid rgba(168,184,204,0.18);
+    padding: 32px 36px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative;
+  }
+  .como-item:hover {
+    border-color: var(--lavanda);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(64,81,113,0.08);
+  }
+
+  .como-item--full {
+    grid-column: 1 / -1;
+    background: var(--dark);
+    border-color: transparent;
+    align-items: center;
+  }
+  .como-item--full:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: transparent;
+  }
+  .como-item--full .como-num { color: rgba(168,184,204,0.4); }
+  .como-item--full .como-title { color: var(--cream); font-size: 1.05rem; }
+  .como-item--full .como-desc { color: rgba(247,245,242,0.55); }
+
+  .como-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(168,184,204,0.3);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 52px;
+    transition: color 0.25s;
+  }
+  .como-item:not(.como-item--full):hover .como-num { color: var(--lavanda); }
+
+  .como-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .como-desc {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .como-badge {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: rgba(216,166,166,0.2);
+    border: 1px solid rgba(216,166,166,0.35);
+    color: var(--pink);
+    padding: 8px 18px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ─── PLAN SOLO ─── */
+  .planes { background: #f0eee9; }
+
+  .plan-solo-wrap {
+    margin-top: 56px;
+  }
+
+  .plan-solo {
+    background: white;
+    border: 1.5px solid rgba(168,184,204,0.2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+  .plan-solo::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--lavanda), var(--pink));
+  }
+
+  .plan-solo-left {
+    padding: 52px 44px;
+    border-right: 1px solid rgba(168,184,204,0.15);
+  }
+
+  .plan-solo-right {
+    padding: 52px 44px;
+    background: rgba(247,245,242,0.5);
+  }
+
+  @media (max-width: 900px) {
+    .como-grid { grid-template-columns: 1fr; }
+    .como-item--full { grid-column: 1; }
+    .como-badge { display: none; }
+    .plan-solo { grid-template-columns: 1fr; }
+    .plan-solo-left { border-right: none; border-bottom: 1px solid rgba(168,184,204,0.15); }
+  }
+
+  /* ─── END NEW SECTIONS ─── */
+  footer {
+    background: var(--dark);
+    color: rgba(247,245,242,0.4);
+    padding: 48px;
+    text-align: center;
+    border-top: 1px solid rgba(168, 184, 204, 0.15);
+  }
+  footer p { font-size: 0.8rem; letter-spacing: 0.06em; }
+  footer strong { color: var(--pink); font-weight: 500; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .animate-in {
+    opacity: 0;
+    animation: slideUp 0.7s ease forwards;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 100px 24px 48px; }
+    .hero-right { min-height: 360px; }
+    .profiles-grid, .results-grid, .planes-grid { grid-template-columns: 1fr; }
+    .pain-grid { grid-template-columns: 1fr; }
+    .fases-layout { grid-template-columns: 1fr; }
+    .fases-nav { flex-direction: row; overflow-x: auto; gap: 4px; }
+    .fase-tab { min-width: 160px; }
+    .fase-items { grid-template-columns: 1fr; }
+    .container { padding: 0 24px; }
+    .section-pad { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo serif">Mentoría <em style="font-style:italic; color: var(--pink)">Arquitecta</em></div>
+  <a href="https://wa.me/" target="_blank" class="nav-cta">Quiero empezar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Programa Intensivo · 5 Semanas</div>
+    <h1 class="hero-title animate-in" style="animation-delay: 0.1s">
+      Construye.<br>
+      Ordena.<br>
+      <em>Monetiza.</em>
+    </h1>
+    <p class="hero-subtitle animate-in" style="animation-delay: 0.25s">
+      Tu marca personal tiene potencial.<br>
+      Es hora de convertirla en un negocio.
+    </p>
+    <div class="hero-promise animate-in" style="animation-delay: 0.4s">
+      <p>Te ayudo a dejar de ser una marca con potencial desordenado… para convertirte en una marca <strong>clara, estratégica y que monetiza.</strong></p>
+    </div>
+    <div class="hero-actions animate-in" style="animation-delay: 0.55s">
+      <a href="#planes" class="btn-primary">Ver planes y precios</a>
+      <a href="#fases" class="btn-ghost">Conocer el programa</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-visual-number">8W</div>
+      <div class="phases-preview">
+        <div class="phase-card">
+          <div class="phase-num">1</div>
+          <div class="phase-info">
+            <div class="phase-name">Fase 1</div>
+            <div class="phase-desc">Orden y Claridad</div>
+          </div>
+          <div class="phase-weeks">Sem 1–2</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">2</div>
+          <div class="phase-info">
+            <div class="phase-name">Fase 2</div>
+            <div class="phase-desc">Oferta y Monetización</div>
+          </div>
+          <div class="phase-weeks">Sem 3–4</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">3</div>
+          <div class="phase-info">
+            <div class="phase-name">Fase 3</div>
+            <div class="phase-desc">Contenido y Conversión</div>
+          </div>
+          <div class="phase-weeks">Sem 5</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIÉN -->
+<section class="for-who section-pad">
+  <div class="container">
+    <div class="section-label">Para quién es</div>
+    <h2 class="section-title">Hecha para dos<br>tipos de marca</h2>
+    <div class="profiles-grid">
+      <div class="profile-card">
+        <div class="profile-tag">Perfil 1</div>
+        <div class="profile-title">Marca Personal<br>Profesional</div>
+        <ul class="profile-list">
+          <li>Ofreces servicios, mentorías o infoproductos</li>
+          <li>Tienes conocimiento pero no lo monetizas bien</li>
+          <li>Creas contenido sin estructura ni intención</li>
+          <li>Sientes que todo está desordenado</li>
+        </ul>
+      </div>
+      <div class="profile-card">
+        <div class="profile-tag">Perfil 2</div>
+        <div class="profile-title">Marca Personal<br>Creador / Influencer</div>
+        <ul class="profile-list">
+          <li>Quieres colaborar con marcas y monetizar tu audiencia</li>
+          <li>Necesitas posicionarte para atraer oportunidades</li>
+          <li>Tu contenido no refleja tu valor real</li>
+          <li>Tienes potencial pero no sabes cómo estructurarlo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pain-strip">
+      <div class="pain-intro">¿Te identificas con alguno de estos?</div>
+      <div class="pain-grid">
+        <div class="pain-item">Publicas contenido sin saber si realmente vende o conecta</div>
+        <div class="pain-item">Tu oferta no está clara ni para ti, mucho menos para tus clientes</div>
+        <div class="pain-item">Tienes seguidores pero no sabes cómo convertirlos en ingresos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADO -->
+<section class="resultado section-pad">
+  <div class="container">
+    <div class="section-label">Lo que obtienes</div>
+    <h2 class="section-title">Al finalizar las 5 semanas,<br>tendrás esto.</h2>
+    <div class="results-grid">
+      <div class="result-item">
+        <div class="result-icon">🎯</div>
+        <div class="result-title">Posicionamiento claro</div>
+        <div class="result-desc">Identidad y narrativa que comunica quién eres y por qué eres la opción.</div>
+      </div>
+      <div class="result-item">
+        <div class="result-icon">💼</div>
+        <div class="result-title">Oferta estructurada</div>
+        <div class="result-desc">Servicio o propuesta de colaboración con precios y proceso de venta definidos.</div>
+      </div>
+      <div class="result-item">
+        <div class="result-icon">📲</div>
+        <div class="result-title">Sistema de contenido</div>
+        <div class="result-desc">Método simple y sostenible de Reels + Stories que conecta y convierte.</div>
+      </div>
+      <div class="result-item">
+        <div class="result-icon">💰</div>
+        <div class="result-title">Base de monetización</div>
+        <div class="result-desc">Script de ventas por DM y estrategia real para generar ingresos desde tu marca.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FASES -->
+<section class="fases section-pad" id="fases">
+  <div class="container">
+    <div class="section-label">El programa</div>
+    <h2 class="section-title">3 fases.<br>Un sistema completo.</h2>
+
+    <div class="fases-layout">
+      <div class="fases-nav">
+        <div class="fase-tab active" onclick="showFase(1, this)">
+          <div class="fase-tab-num">1</div>
+          <div>
+            <div class="fase-tab-title">Orden y Claridad</div>
+            <div class="fase-weeks-badge">Sem 1–2</div>
+          </div>
+        </div>
+        <div class="fase-tab" onclick="showFase(2, this)">
+          <div class="fase-tab-num">2</div>
+          <div>
+            <div class="fase-tab-title">Oferta y Monetización</div>
+            <div class="fase-weeks-badge">Sem 3–4</div>
+          </div>
+        </div>
+        <div class="fase-tab" onclick="showFase(3, this)">
+          <div class="fase-tab-num">3</div>
+          <div>
+            <div class="fase-tab-title">Contenido y Conversión</div>
+            <div class="fase-weeks-badge">Sem 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- FASE 1 -->
+        <div class="fase-content active" id="fase-1">
+          <div class="fase-header">
+            <div class="fase-big-num">01</div>
+            <div class="fase-title">Orden y Claridad</div>
+            <div class="fase-subtitle">La base de todo</div>
+            <div class="fase-weeks-info">Semanas 1 al 2</div>
+          </div>
+          <div class="fase-items">
+            <div class="fase-item">Identidad y narrativa de marca</div>
+            <div class="fase-item">Posicionamiento estratégico</div>
+            <div class="fase-item">Nicho y enfoque definidos</div>
+            <div class="fase-item">Pilares de contenido</div>
+            <div class="fase-item">Auditoría completa de Instagram</div>
+          </div>
+          <div class="fase-outcome">Dejas de improvisar para siempre</div>
+        </div>
+
+        <!-- FASE 2 -->
+        <div class="fase-content" id="fase-2">
+          <div class="fase-header">
+            <div class="fase-big-num">02</div>
+            <div class="fase-title">Oferta y Monetización</div>
+            <div class="fase-subtitle">Aquí empieza el dinero</div>
+            <div class="fase-weeks-info">Semanas 3 al 4</div>
+          </div>
+          <div style="margin-bottom: 20px;">
+            <div style="font-size: 0.7rem; color: var(--lavanda); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px;">Perfil Profesional</div>
+            <div class="fase-items" style="margin-bottom: 12px;">
+              <div class="fase-item">Creación de oferta principal</div>
+              <div class="fase-item">Precios y estructura de servicio</div>
+              <div class="fase-item">Proceso de venta definido</div>
+              <div class="fase-item">Propuesta de diferenciación</div>
+            </div>
+            <div style="font-size: 0.7rem; color: var(--lavanda); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px;">Perfil Creador / Influencer</div>
+            <div class="fase-items">
+              <div class="fase-item">Propuesta de valor para marcas</div>
+              <div class="fase-item">UGC, campañas y afiliados</div>
+              <div class="fase-item">Media kit conceptual</div>
+              <div class="fase-item">Estrategia para atraer marcas</div>
+            </div>
+          </div>
+          <div class="fase-outcome">Tu oferta está lista para vender</div>
+        </div>
+
+        <!-- FASE 3 -->
+        <div class="fase-content" id="fase-3">
+          <div class="fase-header">
+            <div class="fase-big-num">03</div>
+            <div class="fase-title">Contenido y Conversión</div>
+            <div class="fase-subtitle">Aquí conectas y conviertes</div>
+            <div class="fase-weeks-info">Semana 5 · Cierre</div>
+          </div>
+          <div class="fase-items">
+            <div class="fase-item">Sistema Reels + Stories</div>
+            <div class="fase-item">Hooks y storytelling de venta</div>
+            <div class="fase-item">CTAs estratégicos</div>
+            <div class="fase-item">Sistema de ventas por DM</div>
+          </div>
+          <div class="fase-outcome">Tu contenido trabaja por ti</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="como-funciona section-pad">
+  <div class="container">
+    <div class="section-label">Cómo funciona</div>
+    <h2 class="section-title">Todo lo que incluye<br>tu mentoría.</h2>
+    <p class="como-intro">Para conocerte en profundidad antes de empezar y acompañarte de forma real durante todo el proceso.</p>
+
+    <div class="como-grid">
+
+      <div class="como-item">
+        <div class="como-num">01</div>
+        <div class="como-body">
+          <div class="como-title">Formulario de ingreso con preguntas estratégicas</div>
+          <div class="como-desc">Para conocer tu caso en profundidad antes de la primera sesión.</div>
+        </div>
+      </div>
+
+      <div class="como-item">
+        <div class="como-num">02</div>
+        <div class="como-body">
+          <div class="como-title">Diagnóstico personalizado + plan de 5 semanas</div>
+          <div class="como-desc">Armado específicamente para vos, con foco en lo que más necesitás resolver.</div>
+        </div>
+      </div>
+
+      <div class="como-item">
+        <div class="como-num">03</div>
+        <div class="como-body">
+          <div class="como-title">5 sesiones de 60 minutos 1:1 por Google Meet</div>
+          <div class="como-desc">Una por semana, con cámara, con foco total en tu caso.</div>
+        </div>
+      </div>
+
+      <div class="como-item">
+        <div class="como-num">04</div>
+        <div class="como-body">
+          <div class="como-title">Grabación de cada sesión</div>
+          <div class="como-desc">Para volver a verlas cuando quieras, sin presión de tomar notas.</div>
+        </div>
+      </div>
+
+      <div class="como-item">
+        <div class="como-num">05</div>
+        <div class="como-body">
+          <div class="como-title">Workspace completo en Notion / Trello</div>
+          <div class="como-desc">Tu espacio de trabajo organizado con todo el material del proceso. Es tuyo para siempre.</div>
+        </div>
+      </div>
+
+      <div class="como-item">
+        <div class="como-num">06</div>
+        <div class="como-body">
+          <div class="como-title">Resumen + próximos pasos después de cada sesión</div>
+          <div class="como-desc">Para que salgas de cada encuentro con claridad sobre qué hacer a continuación.</div>
+        </div>
+      </div>
+
+      <div class="como-item como-item--full">
+        <div class="como-num">07</div>
+        <div class="como-body">
+          <div class="como-title">Seguimiento por WhatsApp entre sesiones</div>
+          <div class="como-desc">De lunes a viernes para que puedas consultarme mientras aplicás.</div>
+        </div>
+        <div class="como-badge">Soporte real · No estás sola</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="planes section-pad" id="planes">
+  <div class="container">
+    <div class="section-label">Inversión</div>
+    <h2 class="section-title">Un solo plan.<br>Todo incluido.</h2>
+
+    <div class="plan-solo-wrap">
+      <div class="plan-solo">
+
+        <div class="plan-solo-left">
+          <div class="plan-badge" style="display:inline-block; margin-bottom: 24px;">Mentoría Intensiva · 5 Semanas</div>
+          <div class="plan-name" style="font-size: 2.2rem; margin-bottom: 12px;">Mentoría<br><em style="font-style:italic; color: var(--pink)">Arquitecta</em></div>
+          <div class="plan-tagline" style="color: var(--muted); margin-bottom: 32px; max-width: 380px;">El programa completo para construir, ordenar y monetizar tu marca personal. Sin vueltas, sin relleno.</div>
+
+          <div style="margin-bottom: 36px;">
+            <span style="font-family:'Playfair Display',serif; font-size:3.8rem; font-weight:900; color:var(--dark); line-height:1;">$497</span>
+            <span style="font-size:0.85rem; color:var(--muted); margin-left:6px;">USD</span>
+            <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">Pago único · Programa completo 5 semanas</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px; max-width:320px;">
+            <a href="https://wa.me/" target="_blank" style="display:flex; align-items:center; justify-content:center; gap:10px; background:var(--pink); color:white; padding:16px 32px; font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; transition:all 0.25s;" onmouseover="this.style.background='#c48e8e'" onmouseout="this.style.background='var(--pink)'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Hablar por WhatsApp
+            </a>
+            <a href="#contacto" style="display:flex; align-items:center; justify-content:center; gap:8px; background:var(--dark); color:white; padding:16px 32px; font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; transition:all 0.25s;" onmouseover="this.style.background='var(--lavanda)';this.style.color='var(--dark)'" onmouseout="this.style.background='var(--dark)';this.style.color='white'">
+              Quiero empezar →
+            </a>
+            <a href="#fases" style="display:flex; align-items:center; justify-content:center; background:transparent; color:var(--dark); padding:14px 32px; font-family:'DM Sans',sans-serif; font-size:0.82rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; border:1.5px solid rgba(64,81,113,0.2); transition:all 0.25s;" onmouseover="this.style.borderColor='var(--lavanda)';this.style.color='var(--lavanda)'" onmouseout="this.style.borderColor='rgba(64,81,113,0.2)';this.style.color='var(--dark)'">
+              Ver cómo funciona
+            </a>
+          </div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:20px;">+ Opción de continuidad mensual para optimización y escalado</div>
+        </div>
+
+        <div class="plan-solo-right">
+          <div class="plan-includes-title" style="font-size:0.68rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--lavanda); margin-bottom:20px;">Qué incluye</div>
+          <ul class="plan-features" style="list-style:none; display:flex; flex-direction:column; gap:13px;">
+            <li style="display:flex; align-items:flex-start; gap:12px; font-size:0.9rem; color:var(--dark);">
+              <span class="check" style="width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.65rem;background:rgba(168,184,204,0.2);color:var(--lavanda);margin-top:1px;">✓</span>
+              <div><strong style="font-weight:600;">Formulario estratégico de ingreso</strong><br><span style="font-size:0.82rem; color:var(--muted);">Para conocer tu caso antes de la primera sesión</span></div>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:12px; font-size:0.9rem; color:var(--dark);">
+              <span class="check" style="width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.65rem;background:rgba(168,184,204,0.2);color:var(--lavanda);margin-top:1px;">✓</span>
+              <div><strong style="font-weight:600;">Diagnóstico personalizado + plan de 5 semanas</strong><br><span style="font-size:0.82rem; color:var(--muted);">Armado específicamente para lo que más necesitás resolver</span></div>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:12px; font-size:0.9rem; color:var(--dark);">
+              <span class="check" style="width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.65rem;background:rgba(168,184,204,0.2);color:var(--lavanda);margin-top:1px;">✓</span>
+              <div><strong style="font-weight:600;">5 sesiones 1:1 de 60 min por Google Meet</strong><br><span style="font-size:0.82rem; color:var(--muted);">Una por semana, con foco total en tu caso</span></div>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:12px; font-size:0.9rem; color:var(--dark);">
+              <span class="check" style="width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.65rem;background:rgba(168,184,204,0.2);color:var(--lavanda);margin-top:1px;">✓</span>
+              <div><strong style="font-weight:600;">Grabación de cada sesión</strong><br><span style="font-size:0.82rem; color:var(--muted);">Sin presión de tomar notas, para volver cuando quieras</span></div>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:12px; font-size:0.9rem; color:var(--dark);">
+              <span class="check" style="width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.65rem;background:rgba(168,184,204,0.2);color:var(--lavanda);margin-top:1px;">✓</span>
+              <div><strong style="font-weight:600;">Workspace en Notion / Trello</strong><br><span style="font-size:0.82rem; color:var(--muted);">Tu espacio de trabajo organizado · Es tuyo para siempre</span></div>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:12px; font-size:0.9rem; color:var(--dark);">
+              <span class="check" style="width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.65rem;background:rgba(168,184,204,0.2);color:var(--lavanda);margin-top:1px;">✓</span>
+              <div><strong style="font-weight:600;">Resumen + próximos pasos post-sesión</strong><br><span style="font-size:0.82rem; color:var(--muted);">Claridad total sobre qué hacer a continuación</span></div>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:12px; font-size:0.9rem; color:var(--dark);">
+              <span class="check" style="width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.65rem;background:rgba(216,166,166,0.25);color:var(--pink);margin-top:1px;">✓</span>
+              <div><strong style="font-weight:600;">Seguimiento por WhatsApp lunes a viernes</strong><br><span style="font-size:0.82rem; color:var(--muted);">Para consultarme mientras aplicás, en tiempo real</span></div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIADOR -->
+<section class="diferenciador" id="contacto">
+  <div class="container" style="position: relative; z-index: 1;">
+    <span class="dif-label">Por qué esto es diferente</span>
+    <h2 class="dif-big">
+      Esto no es una mentoría<br>de contenido.<br>
+      <em>Es un sistema que convierte<br>tu marca en un negocio.</em>
+    </h2>
+    <p class="dif-sub">Posicionamiento + Oferta + Contenido + Conversión. Todo junto. Todo con intención.</p>
+    <a href="https://wa.me/" target="_blank" class="dif-cta">Quiero empezar →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Mentoría Arquitecta</strong> — Construye, Ordena y Monetiza tu Marca Personal</p>
+  <p style="margin-top: 10px;">© 2025 · Todos los derechos reservados</p>
+</footer>
+
+<script>
+  function showFase(num, el) {
+    document.querySelectorAll('.fase-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.fase-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('fase-' + num).classList.add('active');
+    el.classList.add('active');
+  }
+
+  // Animate on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'none';
+        e.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.result-item, .profile-card, .plan-card, .pain-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    observer.observe(el);
+  });
+</script>
+<!-- FLOATING WS BUTTON -->
+<a href="https://wa.me/" target="_blank" id="ws-float" title="Hablar por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span id="ws-label">Hablar por WhatsApp</span>
+</a>
+
+<style>
+#ws-float {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 999;
+  background: #25D366;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+  transition: all 0.3s;
+  overflow: hidden;
+  max-width: 220px;
+}
+#ws-float:hover {
+  background: #1ebe5d;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(37,211,102,0.5);
+}
+#ws-label {
+  white-space: nowrap;
+  transition: all 0.3s;
+}
+@media (max-width: 600px) {
+  #ws-float { padding: 14px; border-radius: 50%; }
+  #ws-label { display: none; }
+}
+</style>
+
+</body>
+</html>
